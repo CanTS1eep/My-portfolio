@@ -1,0 +1,38 @@
+// ============================================================
+//  COMPONENT: .stat-box
+// ============================================================
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+.stat-box {
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  padding: v.$space-6 v.$space-5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-2;
+  @include m.transition(border-color transform);
+
+  &:hover {
+    border-color: v.$color-accent-2;
+    transform: translateY(-3px);
+  }
+
+  // ── Element: .stat-box__number ────────────────────────────
+  &__number {
+    font-family: v.$font-display;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: v.$color-accent;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  // ── Element: .stat-box__label ─────────────────────────────
+  &__label {
+    font-size: 0.78rem;
+    color: v.$color-muted;
+  }
+}

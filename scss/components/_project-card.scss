@@ -1,0 +1,132 @@
+// ============================================================
+//  COMPONENT: .project-card
+// ============================================================
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ─── Block: .project-card ───────────────────────────────────
+.project-card {
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  @include m.transition(border-color transform);
+
+  &:hover {
+    border-color: rgba(v.$color-accent-2, 0.5);
+    transform: translateY(-6px);
+  }
+
+  // ── Element: .project-card__thumb ────────────────────────
+  &__thumb {
+    position: relative;
+    height: 190px;
+    @include m.flex-center;
+    overflow: hidden;
+
+    // ── Modifier: colour themes ───────────────────────────
+    &--blue   { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+    &--indigo { background: linear-gradient(135deg, #0d1117, #1a2035, #2d1b69); }
+    &--violet { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+  }
+
+  // ── Element: .project-card__thumb-num ────────────────────
+  &__thumb-num {
+    font-family: v.$font-display;
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.08);
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  // ── Element: .project-card__thumb-icon ───────────────────
+  &__thumb-icon {
+    position: absolute;
+    font-size: 2.8rem;
+  }
+
+  // ── Element: .project-card__badge ────────────────────────
+  &__badge {
+    position: absolute;
+    inset-block-start: v.$space-3;    // top
+    inset-inline-end:  v.$space-3;    // right
+    background-color: rgba(232, 255, 71, 0.12);
+    border: 1px solid rgba(232, 255, 71, 0.3);
+    color: v.$color-accent;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px v.$space-3;
+    border-radius: v.$radius-full;
+  }
+
+  // ── Element: .project-card__body ─────────────────────────
+  &__body {
+    padding: v.$space-6;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  // ── Element: .project-card__tags ─────────────────────────
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+    margin-bottom: v.$space-4;
+  }
+
+  // ── Element: .project-card__tag ──────────────────────────
+  &__tag {
+    background-color: v.$color-surface-2;
+    border: 1px solid v.$color-border;
+    color: v.$color-muted;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px v.$space-2 + 2px;
+    border-radius: v.$radius-full;
+  }
+
+  // ── Element: .project-card__title ────────────────────────
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: v.$space-2;
+  }
+
+  // ── Element: .project-card__desc ─────────────────────────
+  &__desc {
+    font-size: 0.87rem;
+    color: v.$color-muted;
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: v.$space-6;
+  }
+
+  // ── Element: .project-card__links ────────────────────────
+  &__links {
+    display: flex;
+    gap: v.$space-2;
+  }
+
+  // ── Element: .project-card__link ─────────────────────────
+  &__link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: v.$color-muted;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-full;
+    padding: 7px v.$space-4;
+    @include m.transition(color border-color);
+
+    &:hover {
+      color: v.$color-accent;
+      border-color: v.$color-accent;
+    }
+  }
+}

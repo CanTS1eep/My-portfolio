@@ -1,0 +1,33 @@
+// ============================================================
+//  MAIN.SCSS — single entry point
+//
+//  Live Sass Compiler watches THIS file and outputs:
+//  → css/main.css  (linked in index.html)
+//
+//  Import order matters:
+//    1. Base       (variables, reset, typography — no output yet)
+//    2. Layout     (container, section helpers)
+//    3. Components (reusable UI blocks)
+//    4. Pages      (section-level styles)
+// ============================================================
+
+// ── 1. BASE ─────────────────────────────────────────────────
+//  Variables and mixins are @use-d directly inside each partial
+//  that needs them, so they don't need to be forwarded here.
+//  Reset and typography DO produce CSS output, so they're imported.
+@use "base/reset";
+@use "base/typography";
+@use "base/animations";
+
+// ── 2. LAYOUT ───────────────────────────────────────────────
+@use "layout/layout";
+
+// ── 3. COMPONENTS ───────────────────────────────────────────
+@use "components/header";
+@use "components/button";
+@use "components/skill-card";
+@use "components/project-card";
+@use "components/stat-box";
+
+// ── 4. PAGES ────────────────────────────────────────────────
+@use "pages/sections";

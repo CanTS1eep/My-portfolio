@@ -1,0 +1,283 @@
+// ============================================================
+//  PAGES — section-level BEM blocks
+//  Each block matches a <section> in index.html
+// ============================================================
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+// ============================================================
+//  HERO
+// ============================================================
+.hero {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+
+  // ── Element: .hero__inner ─────────────────────────────────
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding-block: calc(v.$nav-height + v.$space-10) v.$space-16;
+  }
+
+  // ── Element: .hero__tag ───────────────────────────────────
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-2;
+    background-color: v.$color-surface-2;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-full;
+    padding: 6px v.$space-4;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: v.$color-accent;
+    width: fit-content;
+    margin-bottom: v.$space-6;
+
+    // blinking dot
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: v.$color-accent;
+      animation: blink 1.5s infinite;
+    }
+  }
+
+  // ── Element: .hero__title ─────────────────────────────────
+  &__title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    max-width: 860px;
+    margin-bottom: v.$space-6;
+  }
+
+  // ── Element: .hero__title-outline ─────────────────────────
+  //  The "web." word rendered as outline text
+  &__title-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px v.$color-accent;
+  }
+
+  // ── Element: .hero__subtitle ──────────────────────────────
+  &__subtitle {
+    font-size: 1.05rem;
+    color: v.$color-muted;
+    max-width: 500px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: v.$space-10;
+  }
+
+  // ── Element: .hero__cta ───────────────────────────────────
+  &__cta {
+    display: flex;
+    gap: v.$space-4;
+    flex-wrap: wrap;
+  }
+
+  // ── Element: .hero__glow ──────────────────────────────────
+  //  Decorative background blobs
+  &__glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+
+    // ── Modifier: .hero__glow--purple ─────────────────────
+    &--purple {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(
+        circle,
+        rgba(123, 94, 167, 0.25) 0%,
+        transparent 70%
+      );
+      inset-block-start: -100px;
+      inset-inline-end: -100px;
+    }
+
+    // ── Modifier: .hero__glow--yellow ─────────────────────
+    &--yellow {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(
+        circle,
+        rgba(232, 255, 71, 0.08) 0%,
+        transparent 70%
+      );
+      inset-block-end: 0;
+      inset-inline-start: 200px;
+      animation-duration: 8s;
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+// ============================================================
+//  SKILLS
+// ============================================================
+.skills {
+  // ── Element: .skills__grid ────────────────────────────────
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: v.$space-4;
+
+    @include m.respond(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// ============================================================
+//  PROJECTS
+// ============================================================
+.projects {
+  // ── Element: .projects__grid ──────────────────────────────
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: v.$space-6;
+
+    @include m.respond(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ============================================================
+//  ABOUT
+// ============================================================
+.about {
+  // ── Element: .about__grid ─────────────────────────────────
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: v.$space-16;
+    align-items: center;
+
+    @include m.respond(md) {
+      grid-template-columns: 1fr;
+      gap: v.$space-10;
+    }
+  }
+
+  // ── Element: .about__paragraph ────────────────────────────
+  &__paragraph {
+    color: v.$color-muted;
+    line-height: 1.8;
+    margin-bottom: v.$space-4;
+  }
+
+  // ── Element: .about__btn ──────────────────────────────────
+  &__btn {
+    margin-top: v.$space-6;
+  }
+
+  // ── Element: .about__stats ────────────────────────────────
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: v.$space-5;
+  }
+}
+
+// ============================================================
+//  CONTACT
+// ============================================================
+.contact {
+  // ── Element: .contact__card ───────────────────────────────
+  &__card {
+    position: relative;
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+    padding: v.$space-16;
+    text-align: center;
+    overflow: hidden;
+
+    // glow behind the card content
+    &::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(
+        circle,
+        rgba(123, 94, 167, 0.15) 0%,
+        transparent 70%
+      );
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    @include m.respond(sm) {
+      padding: v.$space-10 v.$space-4;
+    }
+  }
+
+  // ── Element: .contact__sub ────────────────────────────────
+  &__sub {
+    color: v.$color-muted;
+    font-size: 0.97rem;
+    line-height: 1.7;
+    max-width: 420px;
+    margin-inline: auto;
+    margin-bottom: v.$space-10;
+  }
+
+  // ── Element: .contact__links ──────────────────────────────
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-3;
+    justify-content: center;
+  }
+}
+
+// ============================================================
+//  FOOTER
+// ============================================================
+.footer {
+  border-top: 1px solid v.$color-border;
+  padding-block: v.$space-6;
+
+  // ── Element: .footer__text ────────────────────────────────
+  &__text {
+    text-align: center;
+    font-size: 0.82rem;
+    color: v.$color-muted;
+  }
+}

@@ -1,0 +1,61 @@
+// ============================================================
+//  COMPONENT: .skill-card
+// ============================================================
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+// ─── Block: .skill-card ─────────────────────────────────────
+.skill-card {
+  position: relative;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  padding: v.$space-6;
+  overflow: hidden;
+  @include m.transition(border-color transform);
+
+  // subtle gradient overlay on hover
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(232, 255, 71, 0.05) 0%,
+      transparent 60%
+    );
+    opacity: 0;
+    @include m.transition(opacity);
+  }
+
+  &:hover {
+    border-color: v.$color-accent;
+    transform: translateY(-4px);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  // ── Element: .skill-card__icon ────────────────────────────
+  &__icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: v.$space-3;
+  }
+
+  // ── Element: .skill-card__name ────────────────────────────
+  &__name {
+    font-family: v.$font-display;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: v.$space-2;
+  }
+
+  // ── Element: .skill-card__desc ────────────────────────────
+  &__desc {
+    font-size: 0.82rem;
+    color: v.$color-muted;
+    line-height: 1.55;
+  }
+}

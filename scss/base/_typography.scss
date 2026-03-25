@@ -1,0 +1,28 @@
+// ============================================================
+//  TYPOGRAPHY — global type styles
+// ============================================================
+@use 'variables' as v;
+
+body {
+  font-family: v.$font-body;
+  font-size: 16px;
+  line-height: 1.6;
+  color: v.$color-text;
+  background-color: v.$color-bg;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: v.$font-display;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+strong {
+  font-weight: 500;
+  color: v.$color-text;
+}
+
+em {
+  font-style: normal;
+}

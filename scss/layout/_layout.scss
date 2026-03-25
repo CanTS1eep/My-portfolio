@@ -1,0 +1,51 @@
+// ============================================================
+//  LAYOUT — structural helpers: .container, .section
+// ============================================================
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ─── .container ─────────────────────────────────────────────
+//  Centres content and caps its max width.
+//  Used on the INNER element of every section,
+//  never on the section itself.
+//
+//  <section class="hero">
+//    <div class="hero__inner container"> ← here
+//
+.container {
+  width: 100%;
+  max-width: v.$container-max;
+  margin-inline: auto;          // shorthand for margin-left + margin-right: auto
+  padding-inline: v.$container-pad;
+}
+
+// ─── .section ───────────────────────────────────────────────
+//  Consistent vertical breathing room for every section.
+//  Applied directly on <section> elements alongside the BEM block.
+//
+//  <section class="skills section">
+//
+.section {
+  padding-block: v.$section-pad-y;  // shorthand for padding-top + padding-bottom
+
+  @include m.respond(md) {
+    padding-block: v.$space-16;
+  }
+}
+
+// ─── .section__label ────────────────────────────────────────
+//  Small eyebrow text above section titles.
+.section__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: v.$color-accent;
+  margin-bottom: v.$space-2;
+}
+
+// ─── .section__title ────────────────────────────────────────
+.section__title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: v.$space-12;
+}

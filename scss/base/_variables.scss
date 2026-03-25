@@ -1,0 +1,57 @@
+// ============================================================
+//  VARIABLES — single source of truth for all design tokens
+//  Import this file first in every other partial via @use
+// ============================================================
+
+// ─── Colors ─────────────────────────────────────────────────
+$color-bg:        #0a0a0f;
+$color-surface:   #13131a;
+$color-surface-2: #1c1c28;
+$color-border:    #2a2a3a;
+$color-accent:    #e8ff47;
+$color-accent-2:  #7b5ea7;
+$color-text:      #f0f0f5;
+$color-muted:     #7a7a9a;
+
+// ─── Typography ─────────────────────────────────────────────
+$font-display: 'Syne', sans-serif;
+$font-body:    'DM Sans', sans-serif;
+
+// ─── Spacing scale ──────────────────────────────────────────
+//  Use multiples of 4px for visual harmony
+$space-1:  4px;
+$space-2:  8px;
+$space-3:  12px;
+$space-4:  16px;
+$space-5:  20px;
+$space-6:  24px;
+$space-8:  32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+$space-24: 96px;
+$space-28: 112px;
+
+// ─── Layout ─────────────────────────────────────────────────
+$container-max:  1200px;
+$container-pad:  $space-6;       // horizontal padding inside .container
+$nav-height:     72px;
+$section-pad-y:  $space-24;      // vertical padding for every section
+
+// ─── Shape ──────────────────────────────────────────────────
+$radius-sm:   8px;
+$radius-md:   16px;
+$radius-lg:   24px;
+$radius-full: 100px;
+
+// ─── Transitions ────────────────────────────────────────────
+$transition-fast:   0.15s ease;
+$transition-base:   0.25s ease;
+$transition-slow:   0.4s ease;
+
+// ─── Breakpoints ────────────────────────────────────────────
+//  Used exclusively inside the respond() mixin — never directly
+$bp-sm:  480px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;

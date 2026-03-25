@@ -1,0 +1,109 @@
+// ============================================================
+//  COMPONENT: .header / .nav
+// ============================================================
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+// ─── Block: .header ─────────────────────────────────────────
+.header {
+  position: fixed;
+  inset-block-start: 0; // top: 0
+  inset-inline: 0; // left: 0; right: 0
+  z-index: 100;
+  height: v.$nav-height;
+  background-color: rgba(10, 10, 15, 0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+// ─── Block: .nav ────────────────────────────────────────────
+.nav {
+  @include m.flex-between;
+  height: 100%;
+
+  // ── Element: .nav__logo ───────────────────────────────────
+  &__logo {
+    font-family: v.$font-display;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: v.$color-text;
+    letter-spacing: -0.02em;
+    @include m.transition(color);
+
+    &:hover {
+      color: v.$color-accent;
+    }
+  }
+
+  // ── Element: .nav__logo-accent ────────────────────────────
+  &__logo-accent {
+    color: v.$color-accent;
+  }
+
+  // ── Element: .nav__list ───────────────────────────────────
+  &__list {
+    display: flex;
+    gap: v.$space-10;
+
+    @include m.respond(md) {
+      gap: v.$space-5;
+    }
+    @include m.respond(sm) {
+      display: none;
+    } // add burger menu later
+  }
+
+  // ── Element: .nav__link ───────────────────────────────────
+  &__link {
+    position: relative;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: v.$color-muted;
+    padding-bottom: 2px;
+    @include m.transition(color);
+
+    // animated underline
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-end: -2px; // bottom: -2px
+      inset-inline-start: 0; // left: 0
+      width: 0;
+      height: 2px;
+      background-color: v.$color-accent;
+      border-radius: v.$radius-full;
+      @include m.transition(width);
+    }
+
+    &:hover {
+      color: v.$color-text;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  // ── Element: .nav__lang-btn ───────────────────────────────
+  &__lang-btn {
+    font-family: v.$font-display;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: v.$color-muted;
+    background: transparent;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-full;
+    padding: 5px 14px;
+    cursor: pointer;
+    @include m.transition(color border-color background-color);
+
+    &:hover {
+      color: v.$color-accent;
+      border-color: v.$color-accent;
+      background-color: rgba(232, 255, 71, 0.05);
+    }
+  }
+}
